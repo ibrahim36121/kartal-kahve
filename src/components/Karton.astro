@@ -1,0 +1,19 @@
+---
+// Bantla tutturulmuş kesik karton. Çıkartmalar "ust" slotuna konur; kesilmeden taşabilir.
+interface Props {
+  aci?: number;
+  class?: string;
+  as?: "section" | "div" | "article";
+}
+
+const { aci = -1, class: sinif = "", as: Etiket = "div" } = Astro.props;
+---
+
+<Etiket class:list={["karton", sinif]} style={`transform: rotate(${aci}deg)`}>
+  <span class="bant left-5 -rotate-6" aria-hidden="true"></span>
+  <span class="bant right-5 rotate-6" aria-hidden="true"></span>
+  <slot name="ust" />
+  <div class="karton-yuzey px-5 pt-8 pb-6 sm:px-9 sm:pt-10 sm:pb-9">
+    <slot />
+  </div>
+</Etiket>

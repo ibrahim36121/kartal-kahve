@@ -1,0 +1,10 @@
+// Cloudflare Workers ayarı: dist/ klasöründeki statik site yayınlanır.
+{
+  "name": "kartal-kahve",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Olmayan bir adres yazılınca dist/404.html gösterilsin.
+    "not_found_handling": "404-page"
+  }
+}

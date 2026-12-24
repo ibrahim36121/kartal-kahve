@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Buton from "../components/Buton.astro";
+import Karton from "../components/Karton.astro";
+import { isletme } from "../data/isletme";
+import { menu } from "../data/menu";
+
+// Kartonda öne çıkan üç ürün: fiyatlar menü dosyasından okunur.
+const onecikanlar = ["Latte", "Türk Kahvesi", "San Sebastian"]
+  .map((ad) => menu.flatMap((k) => k.urunler).find((u) => u.ad === ad))
+  .filter((u) => u !== undefined);
+
+const notlar = [
+  { baslik: "Taze kavrum", metin: "Haftada iki kez kendi kavurduğumuz çekirdekler." },
+  { baslik: "Ev yapımı tatlılar", metin: "Her sabah taze hazırlanır." },
+  { baslik: "Sahile iki adım", metin: "Kahvenizi alın, denize karşı için." },
+];
+---
+
+<Layout>
+  <div class="grid items-start gap-x-8 gap-y-6 md:grid-cols-12">
+    <div class="md:col-span-7 md:row-span-2">
+      <Karton aci={-1} as="section">
+        <div
+          slot="ust"
+          class="yildiz yapis absolute -top-10 -right-1 z-10 flex size-32 items-center justify-center text-center sm:-top-12 sm:-right-8 sm:size-40"
+          aria-hidden="true"
+        >
+          <span class="w-14 font-marker text-[16px] leading-none sm:w-[4.5rem] sm:text-[20px]">Haftada iki kez kavrum</span>
+        </div>
+
+        <h1 class="max-w-[13ch] pr-14 font-marker text-[46px] leading-[0.95] tracking-[-0.01em] text-balance sm:pr-20 sm:text-[64px] lg:max-w-[15ch]">
+          Kartal sahilinde taze kavrum, ev yapımı tatlı.
+        </h1>
+        <p class="sr-only">Kartal Kahve, çekirdeklerini haftada iki kez kendisi kavurur.</p>
+        <p class="mt-4 max-w-[34ch] text-[17px] leading-relaxed font-medium sm:text-lg">
+          Mahallenin kahvecisi. Çekirdeğimizi kendimiz kavuruyor, tatlılarımızı her sabah kendimiz yapıyoruz.
+        </p>
+
+        <ul class="mt-6 border-t-[3px] border-murekkep" aria-label="Öne çıkan ürünler">
+          {
+            onecikanlar.map((u) => (
+              <li class="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-murekkep/40 py-2">
+                <span class="font-marker text-[27px] leading-tight sm:text-[30px]">{u.ad}</span>
+                <span class="fiyat font-marker text-[29px] leading-tight sm:text-[32px]">{u.fiyat} ₺</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Karton>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:flex sm:gap-4 md:col-span-5 md:col-start-8 md:mt-16 md:flex-wrap">
+      <Buton href="/menu" class="-rotate-1">Menüyü görüntüleyin</Buton>
+      <Buton href={isletme.yolTarifi} tur="ikinci" yeniSekme class="rotate-1">Yol tarifi alın</Buton>
+    </div>
+
+    <aside class="kart mt-4 rotate-[1.4deg] px-6 pt-6 pb-4 md:col-span-5 md:col-start-8 md:mt-2" aria-label="Kartal Kahve hakkında">
+      <ul>
+        {
+          notlar.map((n) => (
+            <li class="border-b-2 border-dashed border-murekkep/25 py-3 last:border-0">
+              <h2 class="font-marker text-[28px] leading-tight">{n.baslik}</h2>
+              <p class="mt-0.5 text-[16px] text-kahve">{n.metin}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</Layout>

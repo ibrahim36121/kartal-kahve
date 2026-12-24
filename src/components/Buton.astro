@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  tur?: "ana" | "ikinci";
+  yeniSekme?: boolean;
+  class?: string;
+}
+
+const { href, tur = "ana", yeniSekme = false, class: sinif = "" } = Astro.props;
+---
+
+<a
+  href={href}
+  target={yeniSekme ? "_blank" : undefined}
+  rel={yeniSekme ? "noopener" : undefined}
+  class:list={[
+    "inline-flex min-h-13 items-center justify-center px-5 py-3 text-center text-[17px] leading-tight font-extrabold",
+    "shadow-[0_6px_12px_rgb(40_22_6/0.25)] transition-[transform,box-shadow] duration-200 ease-out",
+    "hover:-translate-y-0.5 hover:shadow-[0_10px_16px_rgb(40_22_6/0.28)] active:translate-y-0",
+    tur === "ana" ? "bg-fosfor text-murekkep" : "bg-kagit text-murekkep",
+    sinif,
+  ]}
+>
+  <slot />
+</a>

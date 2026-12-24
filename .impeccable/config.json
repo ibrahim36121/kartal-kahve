@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "taslak/onizleme.html"
+        ],
+        "createdAt": "2026-12-24T12:26:02.410Z",
+        "reason": "Throwaway pre-design wireframe, gitignored, not shipped"
+      }
+    ]
+  }
+}

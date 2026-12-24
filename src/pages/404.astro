@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Buton from "../components/Buton.astro";
+import Karton from "../components/Karton.astro";
+---
+
+<Layout title="Sayfa bulunamadı – Kartal Kahve">
+  <div class="mx-auto max-w-xl py-6">
+    <Karton aci={-1.2} as="section">
+      <h1 class="font-marker text-[54px] leading-[0.95] text-balance sm:text-[68px]">Bu fincan boş çıktı.</h1>
+      <p class="mt-4 text-[17px] font-medium sm:text-lg">Aradığınız sayfayı bulamadık.</p>
+    </Karton>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+      <Buton href="/" class="-rotate-1">Ana sayfaya dönün</Buton>
+      <Buton href="/menu" tur="ikinci" class="rotate-1">Menüye göz atın</Buton>
+    </div>
+  </div>
+</Layout>

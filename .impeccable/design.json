@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T15:30:00+03:00",
+  "title": "Design System: Kartal Kahve",
+  "extensions": {
+    "colorMeta": {
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Tezgâh Kraftı",
+        "canonical": "#b98d5f",
+        "tonalRamp": [
+          "#2c1f12",
+          "#4a3420",
+          "#6b4d31",
+          "#8c6744",
+          "#b98d5f",
+          "#cfaa80",
+          "#e3cba9",
+          "#f4e9d8"
+        ]
+      },
+      "karton": {
+        "role": "neutral",
+        "displayName": "Kesik Karton",
+        "canonical": "#d4ab7b",
+        "tonalRamp": [
+          "#2e2114",
+          "#4d3822",
+          "#715234",
+          "#9a7148",
+          "#d4ab7b",
+          "#e0bf96",
+          "#ecd6b8",
+          "#f7ecdd"
+        ]
+      },
+      "murekkep": {
+        "role": "neutral",
+        "displayName": "Marker Mürekkebi",
+        "canonical": "#1b1a18",
+        "tonalRamp": [
+          "#1b1a18",
+          "#2e2c29",
+          "#44413d",
+          "#5c5853",
+          "#78736d",
+          "#9a958f",
+          "#c2beb8",
+          "#ebe8e4"
+        ]
+      },
+      "kahve": {
+        "role": "neutral",
+        "displayName": "Kavrum Kahvesi",
+        "canonical": "#4a3420",
+        "tonalRamp": [
+          "#231810",
+          "#4a3420",
+          "#634730",
+          "#7d5c41",
+          "#9a7658",
+          "#b89679",
+          "#d6bba3",
+          "#f0e3d7"
+        ]
+      },
+      "kagit": {
+        "role": "neutral",
+        "displayName": "Beyaz Kart",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#474747",
+          "#6b6b6b",
+          "#8f8f8f",
+          "#b3b3b3",
+          "#d6d6d6",
+          "#f0f0f0",
+          "#ffffff"
+        ]
+      },
+      "fosfor": {
+        "role": "primary",
+        "displayName": "Fosforlu Pembe",
+        "canonical": "#ff2e88",
+        "tonalRamp": [
+          "#4d0021",
+          "#7a0036",
+          "#a8004b",
+          "#d60f63",
+          "#ff2e88",
+          "#ff6ba8",
+          "#ffa6ca",
+          "#ffe0ed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sayfa başlıkları (h1)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Menü kategori ve kart başlıkları."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ürün adları, fiyatlar, adres ve telefon."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tanıtım metinleri ve açıklamalar."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "İletişim alan etiketleri."
+      }
+    },
+    "shadows": [
+      {
+        "name": "karton",
+        "value": "drop-shadow(0 10px 14px rgb(40 22 6 / 0.28))",
+        "purpose": "Kesik kartonun tezgâh üzerindeki gölgesi."
+      },
+      {
+        "name": "kart",
+        "value": "0 6px 12px rgb(40 22 6 / 0.22)",
+        "purpose": "Beyaz kart notlar."
+      },
+      {
+        "name": "buton",
+        "value": "0 6px 12px rgb(40 22 6 / 0.25)",
+        "purpose": "Butonlar; hover: 0 10px 16px rgb(40 22 6 / 0.28)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "yapis",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1) 180ms",
+        "purpose": "Yıldız çıkartmanın kartona yapışması; sayfadaki tek hareket."
+      },
+      {
+        "name": "buton-kalk",
+        "value": "200ms ease-out",
+        "purpose": "Butonun üzerine gelince 2px kalkması."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Birincil Buton",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sayfanın tek birincil eylemi.",
+      "html": "<a class=\"ds-btn ds-btn-ana\" href=\"#\">Menüyü görüntüleyin</a>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:12px 20px; font-family:Archivo, sans-serif; font-weight:800; font-size:17px; color:#1b1a18; text-decoration:none; box-shadow:0 6px 12px rgb(40 22 6 / 0.25); transform:rotate(-1deg); transition:transform .2s ease-out, box-shadow .2s ease-out; } .ds-btn-ana { background:#ff2e88; } .ds-btn:hover { transform:rotate(-1deg) translateY(-2px); box-shadow:0 10px 16px rgb(40 22 6 / 0.28); } .ds-btn:active { transform:rotate(-1deg); } .ds-btn:focus-visible { outline:3px solid #1b1a18; outline-offset:3px; }"
+    },
+    {
+      "name": "İkincil Buton",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Birincil eylemin yanındaki ikinci seçenek.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Yol tarifi alın</a>",
+      "css": ".ds-btn2 { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:12px 20px; background:#ffffff; font-family:Archivo, sans-serif; font-weight:800; font-size:17px; color:#1b1a18; text-decoration:none; box-shadow:0 6px 12px rgb(40 22 6 / 0.25); transform:rotate(1deg); transition:transform .2s ease-out, box-shadow .2s ease-out; } .ds-btn2:hover { transform:rotate(1deg) translateY(-2px); box-shadow:0 10px 16px rgb(40 22 6 / 0.28); } .ds-btn2:active { transform:rotate(1deg); } .ds-btn2:focus-visible { outline:3px solid #1b1a18; outline-offset:3px; }"
+    },
+    {
+      "name": "Karton",
+      "kind": "card",
+      "refersTo": "karton",
+      "description": "Bölümü taşıyan bantlı kesik karton.",
+      "html": "<div class=\"ds-karton\"><span class=\"ds-bant ds-bant-s\"></span><span class=\"ds-bant ds-bant-d\"></span><div class=\"ds-karton-yuzey\"><h2 class=\"ds-marker\">Sıcak Kahveler</h2><div class=\"ds-satir\"><span class=\"ds-marker\">Latte</span><span class=\"ds-marker\">150 ₺</span></div></div></div>",
+      "css": ".ds-karton { position:relative; transform:rotate(-1deg); filter:drop-shadow(0 10px 14px rgb(40 22 6 / 0.28)); } .ds-karton-yuzey { background-color:#d4ab7b; background-image:repeating-linear-gradient(90deg, rgb(90 55 20 / 0.1) 0 3px, transparent 3px 8px); clip-path:polygon(0 1.2%, 5% 0, 48% 1%, 96% 0, 100% 1.5%, 99.4% 50%, 100% 98.5%, 62% 100%, 3% 99.2%, 0.5% 55%); padding:32px 20px 24px; color:#1b1a18; } .ds-bant { position:absolute; top:-10px; z-index:2; width:88px; height:27px; background:rgb(238 228 196 / 0.78); } .ds-bant-s { left:20px; transform:rotate(-6deg); } .ds-bant-d { right:20px; transform:rotate(6deg); } .ds-marker { font-family:'Caveat Brush', cursive; font-weight:400; } h2.ds-marker { font-size:38px; line-height:1; margin:0 0 12px; padding-bottom:0; } .ds-satir { display:flex; justify-content:space-between; border-top:3px solid #1b1a18; border-bottom:2px dashed rgb(27 26 24 / 0.4); padding:10px 0; font-size:26px; font-variant-numeric:tabular-nums; }"
+    },
+    {
+      "name": "Beyaz Kart",
+      "kind": "card",
+      "refersTo": "kart",
+      "description": "Notlar, saatler ve alt bilgi için beyaz kart.",
+      "html": "<div class=\"ds-kart\"><p class=\"ds-kart-baslik\">Her gün 08:00–23:00</p><p class=\"ds-kart-metin\">Kartal Sahil Yolu, Kartal / İstanbul</p></div>",
+      "css": ".ds-kart { background:#ffffff; box-shadow:0 6px 12px rgb(40 22 6 / 0.22); padding:24px; transform:rotate(1.4deg); color:#1b1a18; } .ds-kart-baslik { font-family:'Caveat Brush', cursive; font-size:28px; margin:0; } .ds-kart-metin { font-family:Archivo, sans-serif; font-size:16px; color:#4a3420; margin:4px 0 0; }"
+    },
+    {
+      "name": "Menü Bağlantısı",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Üst menü bağlantıları; bulunulan sayfa mürekkep zeminli.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a ds-aktif\" href=\"#\">Ana Sayfa</a><a class=\"ds-nav-a\" href=\"#\">Menü</a><a class=\"ds-nav-a\" href=\"#\">İletişim</a></nav>",
+      "css": ".ds-nav { display:flex; gap:8px; } .ds-nav-a { display:block; padding:8px 16px; background:#ffffff; color:#1b1a18; font-family:Archivo, sans-serif; font-weight:700; font-size:17px; text-decoration:none; box-shadow:0 4px 8px rgb(40 22 6 / 0.18); } .ds-nav-a:hover { background:#f1ece6; } .ds-nav-a:focus-visible { outline:3px solid #1b1a18; outline-offset:3px; } .ds-aktif { background:#1b1a18; color:#ffffff; }"
+    },
+    {
+      "name": "Yıldız Çıkartma",
+      "kind": "custom",
+      "description": "Haftada iki kez kavrum yıldızı; sayfadaki tek fosforlu vurgu ve tek hareket.",
+      "html": "<div class=\"ds-yildiz\"><span>Haftada iki kez kavrum</span></div>",
+      "css": ".ds-yildiz { width:144px; height:144px; display:flex; align-items:center; justify-content:center; text-align:center; background:#ff2e88; clip-path:polygon(50% 0, 61% 32%, 95% 22%, 72% 50%, 95% 78%, 61% 68%, 50% 100%, 39% 68%, 5% 78%, 28% 50%, 5% 22%, 39% 32%); transform:rotate(12deg); } .ds-yildiz span { width:64px; font-family:'Caveat Brush', cursive; font-size:18px; line-height:1; color:#1b1a18; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tezgâh Kartonu",
+    "overview": "Site, kafenin tezgâhına bantlanmış elle yazılmış fiyat kartonlarıdır. Her sayfa oluklu mukavva bir zemin üzerine tutturulmuş kesik kartonlardan ve beyaz kart notlardan oluşur; başlıklar, ürün adları ve fiyatlar kalın siyah marker ile yazılır. Mahallenin kendi dükkânı konuşuyormuş gibi okunur.\n\nZincir kafe görüntüsü (beyaz ızgara, büyük fotoğraf, kibar eşit kartlar) bilerek reddedilir. Fotoğraf yoktur; kimliği malzeme (karton, bant, marker, fosforlu çıkartma) taşır.",
+    "keyCharacteristics": [
+      "Oluklu kraft zemin, üzerinde hafif eğik kesik kartonlar.",
+      "Marker yazı (Caveat Brush) başlık ve fiyatlar için; Archivo okunan metin için.",
+      "Koli bandı ve çıkartma gerçek bağlantı elemanı gibi taşar.",
+      "Tek fosforlu pembe, ekrandaki en önemli tek şeye ayrılır."
+    ],
+    "rules": [
+      {
+        "name": "The Tek Çıkartma Rule",
+        "body": "Fosforlu pembe bir ekranda en fazla iki yerde görünür: yıldız ve birincil eylem. Vurgu, uyarı ya da süs için kullanılmaz.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marker Konuşur Rule",
+        "body": "Ziyaretçinin aradığı her bilgi (ürün, fiyat, saat, adres, telefon) marker ile yazılır; açıklayıcı metin Archivo ile.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do her yeni bölümü bir karton (#d4ab7b) ya da beyaz kart (#ffffff) üzerine koyun; zemine doğrudan metin yazmayın, sayfa başlığı kartı hariç.",
+      "Do fiyatları marker ile, sağa hizalı ve tabular rakamlarla yazın.",
+      "Do ikincil metinde Kavrum Kahvesi (#4a3420) kullanın.",
+      "Do komşu kartonları zıt yönlere, en fazla 1.6° eğin."
+    ],
+    "donts": [
+      "Don't fosforlu pembeyi (#ff2e88) yıldız ve birincil eylem dışında kullanmayın.",
+      "Don't köşeleri yuvarlamayın, gradyan ya da cam efekti eklemeyin.",
+      "Don't stok fotoğraf, emoji ya da Unicode simgesi kullanmayın; simgeler SVG çizgidir.",
+      "Don't başlığın üstüne küçük etiket (kicker) koymayın.",
+      "Don't yorum, puan, kuruluş yılı gibi doğrulanmamış iddialar eklemeyin."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "15739359e7d8058d8bec7a06a8cd70f45c6775b09f41570d42c184e9dcd537ca"
+  }
+}

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Yazı tipleri (yerelde barındırılır) */
+@font-face {
+  font-family: "Caveat Brush";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/caveat-brush-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Caveat Brush";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/caveat-brush-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-marker: "Caveat Brush", "Archivo", cursive;
+
+  --color-kraft: #b98d5f;        /* tezgâh zemini */
+  --color-karton: #d4ab7b;       /* kesik karton yüzeyi */
+  --color-murekkep: #1b1a18;     /* marker mürekkebi */
+  --color-kahve: #4a3420;        /* ikincil metin, kartondan türetilmiş */
+  --color-kagit: #ffffff;        /* beyaz kart */
+  --color-bant: rgb(238 228 196 / 0.78); /* koli bandı */
+  --color-fosfor: #ff2e88;       /* tek fosforlu renk: yalnızca en önemli şey */
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip; /* eğik kartonlar ve çıkartmalar yatay kaydırma yaratmasın */
+  }
+  html {
+    color-scheme: light;
+    scrollbar-color: var(--color-murekkep) var(--color-kraft);
+  }
+  body {
+    background-color: var(--color-kraft);
+    /* oluklu mukavva */
+    background-image:
+      repeating-linear-gradient(90deg, rgb(70 42 14 / 0.07) 0 2px, transparent 2px 9px),
+      radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.14), transparent 60%);
+    color: var(--color-murekkep);
+  }
+  ::selection {
+    background: var(--color-fosfor);
+    color: var(--color-murekkep);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-murekkep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 2px;
+  }
+}
+
+@layer components {
+  /* Bantla tutturulmuş karton: dış kap kesmez, çıkartma ve bant taşabilir */
+  .karton {
+    position: relative;
+    filter: drop-shadow(0 10px 14px rgb(40 22 6 / 0.28));
+  }
+  .karton-yuzey {
+    background-color: var(--color-karton);
+    background-image: repeating-linear-gradient(90deg, rgb(90 55 20 / 0.1) 0 3px, transparent 3px 8px);
+    clip-path: polygon(0 1.2%, 5% 0, 48% 1%, 96% 0, 100% 1.5%, 99.4% 50%, 100% 98.5%, 62% 100%, 3% 99.2%, 0.5% 55%);
+  }
+  .bant {
+    position: absolute;
+    top: -0.65rem;
+    z-index: 2;
+    width: 5.5rem;
+    height: 1.7rem;
+    background: var(--color-bant);
+    pointer-events: none;
+  }
+  .kart {
+    background: var(--color-kagit);
+    box-shadow: 0 6px 12px rgb(40 22 6 / 0.22);
+  }
+  .yildiz {
+    clip-path: polygon(50% 0, 61% 32%, 95% 22%, 72% 50%, 95% 78%, 61% 68%, 50% 100%, 39% 68%, 5% 78%, 28% 50%, 5% 22%, 39% 32%);
+    background: var(--color-fosfor);
+  }
+  .fiyat {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tek hareket: yıldız çıkartma kartona yapışır */
+@keyframes yapis {
+  from { transform: scale(1.35) rotate(-8deg); opacity: 0; }
+  to { transform: scale(1) rotate(12deg); opacity: 1; }
+}
+.yapis {
+  animation: yapis 520ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yapis { animation: none; transform: rotate(12deg); }
+}

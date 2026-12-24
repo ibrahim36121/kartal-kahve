@@ -42,7 +42,7 @@ Bilgiler tek bir dosyada tutulur (ör. `src/data/isletme.ts`) ve tüm sayfalar o
 ## Sayfalar
 
 ### 1. Ana Sayfa (`/`)
-- **Başlık (h1):** "Kartal sahilinde taze kavrum, ev yapımı tatlı."
+- **Başlık (h1):** "Kartal'da güne taze bir kahveyle başlayın."
 - **Alt metin:** "Mahallenin kahvecisi. Çekirdeğimizi kendimiz kavuruyor, tatlılarımızı her sabah kendimiz yapıyoruz."
 - **Butonlar:** "Menüyü görüntüleyin" → `/menu`; "Yol tarifi alın" → Google Haritalar (yeni sekmede).
 - **3 özellik kartı:**
